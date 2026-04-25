@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  WFA — Work From AI (LaunchAgent)
+
+  Install:
+    1. Edit the paths below to match your system
+    2. cp wfa.plist ~/Library/LaunchAgents/
+    3. launchctl load ~/Library/LaunchAgents/wfa.plist
+
+  To find your npx path:   which npx
+  To find your project path: pwd (inside wfa directory)
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.wfa.server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Replace with output of: which npx -->
+        <string>/usr/local/bin/npx</string>
+        <string>tsx</string>
+        <!-- Replace with the absolute path to main.ts -->
+        <string>/path/to/wfa/src/main.ts</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>WorkingDirectory</key>
+    <!-- Replace with the project directory -->
+    <string>/path/to/wfa</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+        <key>HOME</key>
+        <string>/Users/YOUR_USERNAME</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/wfa.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/wfa.log</string>
+</dict>
+</plist>

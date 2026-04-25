@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "id-length": "off",
+    "max-statements": "off",
+    "max-params": "off",
+    "no-magic-numbers": "off",
+    "sort-keys": "off",
+    "sort-imports": "off",
+    "no-ternary": "off",
+    "prefer-template": "off",
+    "no-continue": "off",
+    "init-declarations": "off",
+    "unicorn/catch-error-name": "off",
+    "unicorn/no-null": "off",
+    "typescript/array-type": "off"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": ["node_modules", "skills", "dist"]
+}

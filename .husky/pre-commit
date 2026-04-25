@@ -1,0 +1,3 @@
+npx oxfmt --write src/ 2>/dev/null || true
+npx oxlint --fix src/ 2>/dev/null || true
+git add -u

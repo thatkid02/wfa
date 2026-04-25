@@ -1,0 +1,43 @@
+{
+	"name": "wfa",
+	"version": "1.0.0",
+	"description": "WFA — Work From AI. Multi-channel bridge between AI coding agents and real-world interfaces.",
+	"type": "module",
+	"main": "dist/main.js",
+	"bin": {
+		"wfa": "./dist/main.js"
+	},
+	"scripts": {
+		"start": "tsx src/main.ts",
+		"start:siri": "tsx src/main.ts siri",
+		"start:daemon": "nohup tsx src/main.ts > /tmp/wfa.log 2>&1 &",
+		"stop": "lsof -ti :3371 | xargs kill",
+		"build": "tsc",
+		"lint": "oxlint src/",
+		"lint:fix": "oxlint --fix src/",
+		"format": "oxfmt --write src/",
+		"format:check": "oxfmt --check src/",
+		"check": "oxfmt --check src/ && oxlint src/",
+		"prepare": "husky"
+	},
+	"keywords": [
+		"wfa",
+		"pi",
+		"siri",
+		"coding-agent",
+		"voice",
+		"assistant"
+	],
+	"license": "MIT",
+	"engines": {
+		"node": ">=18"
+	},
+	"devDependencies": {
+		"@types/node": "^25.6.0",
+		"husky": "^9.1.7",
+		"oxfmt": "^0.46.0",
+		"oxlint": "^1.61.0",
+		"tsx": "^4.21.0",
+		"typescript": "^6.0.3"
+	}
+}
